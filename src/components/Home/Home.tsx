@@ -1,31 +1,22 @@
-import React, { useState } from "react";
-import "../App.css";
-import Header from "./Header";
-import { useEffectOnce } from "usehooks-ts";
-import EventsList from "./EventsList/EventsList";
+import React, { useCallback, useEffect, useState } from "react";
+import "../../App.css";
+import Header from "../Header";
+import EventsList from "../EventsList/EventsList";
 import { CircularProgress, Fab, Typography, useTheme } from "@mui/material";
-import { EventsService } from "../services/EventsService";
-import RegisterModal from "./RegisterModal/RegisterModal";
-import plus from "../static/plus.png";
-import AddEventModal from "./AddEventModal/AddEventModal";
+import { EventsService } from "../../services/EventsService";
+import RegisterModal from "../RegisterModal/RegisterModal";
+import plus from "../../static/plus.png";
+import AddEventModal from "../AddEventModal/AddEventModal";
 import { useTranslation } from "react-i18next";
-import { EventData, EventType } from "../global/types";
-import dayjs from "dayjs";
-import EventWaitingListModal from "./EventWaitingListModal/EventWaitingListModal";
+import { EventData, EventType } from "../../global/types";
+import EventWaitingListModal from "../EventWaitingListModal/EventWaitingListModal";
 import { Box } from "@mui/system";
+import { formatEvents } from "./helpers";
 
 export enum ModalOptions {
   RegisterEvent,
   EventWaitingList,
 }
-
-const formatEvents = (events: any) => {
-  return events.map((event: any) => ({
-    eventDate: dayjs(event.eventDate).format("DD/MM/YYYY"),
-    eventType: event.eventType,
-    eventId: event._id,
-  }));
-};
 
 const Home = () => {
   const [eventsList, setEventsList] = useState<EventData[]>([]);
@@ -43,15 +34,15 @@ const Home = () => {
   const theme = useTheme();
   const { t } = useTranslation();
 
-  const getAllEvents = async () => {
+  const getAllEvents = useCallback(async () => {
     const events = await eventsService.getEvents();
     setEventsList(formatEvents(events));
     setIsEventsLoading(false);
-  };
+  }, []);
 
-  useEffectOnce(() => {
+  useEffect(() => {
     getAllEvents();
-  });
+  }, []);
 
   const eventActionHandler = (
     eventId: string,
@@ -81,10 +72,7 @@ const Home = () => {
     }
   };
 
-  const handleAddEventSubmit = async (
-    eventType: EventType,
-    eventDate: string
-  ) => {
+  const handleAddEventSubmit = (eventType: EventType, eventDate: string) => {
     return new Promise(async (resolve, reject) => {
       try {
         const event = await eventsService.createNewEvent(eventType, eventDate);
@@ -96,7 +84,7 @@ const Home = () => {
     });
   };
 
-  const handleRegisterToEventSubmit = async (
+  const handleRegisterToEventSubmit = (
     fullName: string,
     phoneNumber: string,
     eventId: string

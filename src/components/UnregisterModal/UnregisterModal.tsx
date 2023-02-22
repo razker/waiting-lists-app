@@ -17,7 +17,7 @@ import {
   useTheme,
 } from "@mui/material";
 import styles from "./UnregisterModal.module.css";
-import { ModalOptions } from "../Home";
+import { ModalOptions } from "../Home/Home";
 import { WaitingListData } from "../../global/types";
 import { useState } from "react";
 

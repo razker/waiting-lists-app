@@ -18,7 +18,7 @@ import {
   useTheme,
 } from "@mui/material";
 import styles from "./AddEventModal.module.css";
-import { ModalOptions } from "../Home";
+import { ModalOptions } from "../Home/Home";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { useState } from "react";

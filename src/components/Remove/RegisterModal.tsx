@@ -9,7 +9,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
 import styles from "./RegisterModal.module.css";
-import { ModalOptions } from "../Home";
+import { ModalOptions } from "../Home/Home";
 
 type RegisterModalProps = {
   isOpen: boolean;

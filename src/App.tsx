@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { appTheme } from "./themes/theme";
 import "./App.css";
-import Home from "./components/Home";
+import Home from "./components/Home/Home";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import RTL from "./themes/RTL";
@@ -17,11 +17,9 @@ function App() {
       <ThemeProvider theme={appTheme}>
         <CssBaseline enableColorScheme />
         <BrowserRouter>
-          <div>
-            <Routes>
-              <Route path="/" element={<Home />} />
-            </Routes>
-          </div>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
         </BrowserRouter>
       </ThemeProvider>
     </RTL>

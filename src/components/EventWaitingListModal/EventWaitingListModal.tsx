@@ -17,7 +17,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import { ModalOptions } from "../Home";
+import { ModalOptions } from "../Home/Home";
 import WaitingListTable from "../WaitingListTable/WaitingListTable";
 import { EventsService } from "../../services/EventsService";
 import EventContactModal from "../EventContactModal/EventContactModal";
