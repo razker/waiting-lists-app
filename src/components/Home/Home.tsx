@@ -18,6 +18,8 @@ export enum ModalOptions {
   EventWaitingList,
 }
 
+const eventsService = new EventsService();
+
 const Home = () => {
   const [eventsList, setEventsList] = useState<EventData[]>([]);
   const [isEventsLoading, setIsEventsLoading] = useState(true);
@@ -30,7 +32,6 @@ const Home = () => {
     useState(false);
   const [showAddEventModal, setShowAddEventModal] = useState(false);
 
-  const eventsService = new EventsService();
   const theme = useTheme();
   const { t } = useTranslation();
 
@@ -42,7 +43,7 @@ const Home = () => {
 
   useEffect(() => {
     getAllEvents();
-  }, []);
+  }, [getAllEvents]);
 
   const eventActionHandler = (
     eventId: string,
