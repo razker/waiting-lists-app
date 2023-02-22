@@ -45,64 +45,71 @@ const Home = () => {
     getAllEvents();
   }, [getAllEvents]);
 
-  const eventActionHandler = (
-    eventId: string,
-    eventTitle: string,
-    modalOption: ModalOptions
-  ) => {
-    setCurrentEventData({ eventId, eventTitle });
-    switch (modalOption) {
-      case ModalOptions.RegisterEvent:
-        setShowRegisterModal(true);
-        break;
-      case ModalOptions.EventWaitingList:
-        setShowEventWaitingListModal(true);
-        break;
-    }
-  };
-
-  const handleModalClose = (modalOption: ModalOptions, reason?: any) => {
-    if (reason && reason === "backdropClick") return;
-    switch (modalOption) {
-      case ModalOptions.RegisterEvent:
-        setShowRegisterModal(false);
-        break;
-      case ModalOptions.EventWaitingList:
-        setShowEventWaitingListModal(false);
-        break;
-    }
-  };
-
-  const handleAddEventSubmit = (eventType: EventType, eventDate: string) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const event = await eventsService.createNewEvent(eventType, eventDate);
-        getAllEvents();
-        resolve(event._id);
-      } catch (error) {
-        reject(t("add-event.error"));
+  const eventActionHandler = useCallback(
+    (eventId: string, eventTitle: string, modalOption: ModalOptions) => {
+      setCurrentEventData({ eventId, eventTitle });
+      switch (modalOption) {
+        case ModalOptions.RegisterEvent:
+          setShowRegisterModal(true);
+          break;
+        case ModalOptions.EventWaitingList:
+          setShowEventWaitingListModal(true);
+          break;
       }
-    });
-  };
+    },
+    []
+  );
 
-  const handleRegisterToEventSubmit = (
-    fullName: string,
-    phoneNumber: string,
-    eventId: string
-  ) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const waitingListNode = await eventsService.createNewWaitingListNode(
-          fullName,
-          phoneNumber,
-          eventId
-        );
-        resolve(waitingListNode._id);
-      } catch (error) {
-        reject(t("register.error-registration"));
+  const handleModalClose = useCallback(
+    (modalOption: ModalOptions, reason?: any) => {
+      if (reason && reason === "backdropClick") return;
+      switch (modalOption) {
+        case ModalOptions.RegisterEvent:
+          setShowRegisterModal(false);
+          break;
+        case ModalOptions.EventWaitingList:
+          setShowEventWaitingListModal(false);
+          break;
       }
-    });
-  };
+    },
+    []
+  );
+
+  const handleAddEventSubmit = useCallback(
+    (eventType: EventType, eventDate: string) => {
+      return new Promise(async (resolve, reject) => {
+        try {
+          const event = await eventsService.createNewEvent(
+            eventType,
+            eventDate
+          );
+          getAllEvents();
+          resolve(event._id);
+        } catch (error) {
+          reject(t("add-event.error"));
+        }
+      });
+    },
+    [getAllEvents, t]
+  );
+
+  const handleRegisterToEventSubmit = useCallback(
+    (fullName: string, phoneNumber: string, eventId: string) => {
+      return new Promise(async (resolve, reject) => {
+        try {
+          const waitingListNode = await eventsService.createNewWaitingListNode(
+            fullName,
+            phoneNumber,
+            eventId
+          );
+          resolve(waitingListNode._id);
+        } catch (error) {
+          reject(t("register.error-registration"));
+        }
+      });
+    },
+    [t]
+  );
 
   return (
     <div>
