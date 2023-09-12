@@ -8,6 +8,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import dayjs from "dayjs";
 import { EventData, EventType } from "../../global/types";
 import depthSession from "../../static/depth-session.png";
 import poolSession from "../../static/pool-session.png";
@@ -41,7 +42,7 @@ const EventCard = ({
       const hebrewWeekdays = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"];
       const englishWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
-      const day = new Date(date).getDay();
+      const day = dayjs(date).day();
 
       switch (i18n.language) {
           case "he":
