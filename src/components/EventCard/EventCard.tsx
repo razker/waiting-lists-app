@@ -33,12 +33,21 @@ const EventCard = ({
   onShowListClick,
 }: EventCardProps) => {
   const { eventType, eventDate, eventId } = eventData;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
+
+  const getWeekday = (date: string) => {
+      switch (i18n.language) {
+          case "he":
+              return new Date(date).toLocaleDateString("he-IL", { weekday: "long" });
+          case "en":
+              return new Date(date).toLocaleDateString("en-US", { weekday: "long" });
+      }
+  }
 
   const eventTitle = `${t(
     getEventTranslationByType(eventType)
-  )} - ${eventDate}`;
+  )} - ${eventDate} - ${getWeekday(eventDate)}`;
 
   return (
     <Card sx={{ minWidth: 300, padding: 2, margin: theme.spacing(3, 2) }}>
