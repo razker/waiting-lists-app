@@ -37,11 +37,17 @@ const EventCard = ({
   const theme = useTheme();
 
   const getWeekday = (date: string) => {
+
+      const hebrewWeekdays = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"];
+      const englishWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+      const day = new Date(date).getDay();
+
       switch (i18n.language) {
           case "he":
-              return new Date(date).toLocaleDateString("he-IL", { weekday: "long" });
+              return hebrewWeekdays[day];
           case "en":
-              return new Date(date).toLocaleDateString("en-US", { weekday: "long" });
+              return englishWeekdays[day];
       }
   }
 
