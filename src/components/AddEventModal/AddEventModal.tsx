@@ -72,10 +72,10 @@ export default function AddEventModal({
               if (!values.eventDate) {
                 errors.eventDate = t("register.required");
               } else {
-                const formatedDate = dayjs(values.eventDate).format(
+                const formattedDate = dayjs(values.eventDate).format(
                   "DD/MM/YYYY"
                 );
-                if (formatedDate === "Invalid Date") {
+                if (formattedDate === "Invalid Date") {
                   errors.eventDate = t("register.required");
                 }
               }

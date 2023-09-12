@@ -33,7 +33,7 @@ const EventCard = ({
   onRegisterClick,
   onShowListClick,
 }: EventCardProps) => {
-  const { eventType, eventDate, eventId } = eventData;
+  const { eventType, eventDate, eventId, eventFormattedDate } = eventData;
   const { t, i18n } = useTranslation();
   const theme = useTheme();
 
@@ -54,7 +54,7 @@ const EventCard = ({
 
   const eventTitle = `${t(
     getEventTranslationByType(eventType)
-  )} - ${eventDate} - ${getWeekday(eventDate)}`;
+  )} - ${eventFormattedDate} - ${getWeekday(eventDate)}`;
 
   return (
     <Card sx={{ minWidth: 300, padding: 2, margin: theme.spacing(3, 2) }}>

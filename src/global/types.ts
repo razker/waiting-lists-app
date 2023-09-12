@@ -3,6 +3,7 @@ export type EventData = {
   eventId: string;
   eventType: EventType;
   eventDate: string;
+  eventFormattedDate: string;
 };
 
 export type WaitingListData = {
