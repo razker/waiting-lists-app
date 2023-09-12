@@ -54,7 +54,7 @@ const EventCard = ({
 
   const eventTitle = `${t(
     getEventTranslationByType(eventType)
-  )} - ${eventFormattedDate} - ${getWeekday(eventDate) ?? ''}`;
+  )} - ${eventFormattedDate} ${getWeekday(eventDate) ?? ''}`;
 
   return (
     <Card sx={{ minWidth: 300, padding: 2, margin: theme.spacing(3, 2) }}>
