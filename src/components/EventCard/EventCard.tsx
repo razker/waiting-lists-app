@@ -39,8 +39,8 @@ const EventCard = ({
 
   const getWeekday = (date: string) => {
 
-      const hebrewWeekdays = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי"];
-      const englishWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+      const hebrewWeekdays = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת" ];
+      const englishWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
       const day = dayjs(date).day();
 
@@ -54,7 +54,7 @@ const EventCard = ({
 
   const eventTitle = `${t(
     getEventTranslationByType(eventType)
-  )} - ${eventFormattedDate} - ${getWeekday(eventDate)}`;
+  )} - ${eventFormattedDate} - ${getWeekday(eventDate) ?? ''}`;
 
   return (
     <Card sx={{ minWidth: 300, padding: 2, margin: theme.spacing(3, 2) }}>
