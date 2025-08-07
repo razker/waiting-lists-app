@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Formik } from "formik";
 import dayjs from "dayjs";
+import "dayjs/locale/he"; // Import Hebrew locale
+import "dayjs/locale/en"; // Import English locale
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
@@ -21,7 +23,7 @@ import styles from "./AddEventModal.module.css";
 import { ModalOptions } from "../Home/Home";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { EventType } from "../../global/types";
 
 type AddEventModalProps = {
@@ -35,10 +37,26 @@ export default function AddEventModal({
   handleClose,
   handleOnSubmit,
 }: AddEventModalProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
 
   const [errorCreatingNewEvent, setErrorCreatingNewEvent] = useState("");
+
+  // Set dayjs locale based on current language
+  useMemo(() => {
+    const locale = i18n.language === 'he' ? 'he' : 'en';
+    dayjs.locale(locale);
+  }, [i18n.language]);
+
+  // Create localization texts for DatePicker using i18n translations
+  const localeTexts = useMemo(() => {
+    return {
+      cancelButtonLabel: t('datepicker.cancel'),
+      okButtonLabel: t('datepicker.ok'),
+      clearButtonLabel: t('datepicker.clear'),
+      todayButtonLabel: t('datepicker.today'),
+    };
+  }, [t]);
 
   const onClose = (event: any, reason: any) => {
     setErrorCreatingNewEvent("");
@@ -140,7 +158,10 @@ export default function AddEventModal({
                 </div>
                 <div className={styles.inputContainer}>
                   <FormControl fullWidth>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <LocalizationProvider 
+                      dateAdapter={AdapterDayjs}
+                      localeText={localeTexts}
+                    >
                       <DatePicker
                         showToolbar
                         label={t("add-event.date-field")}
