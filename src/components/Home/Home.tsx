@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import "../../App.css";
 import Header from "../Header";
 import EventsList from "../EventsList/EventsList";
-import { CircularProgress, Fab, Typography, useTheme } from "@mui/material";
+import { CircularProgress, Fab, Typography, useTheme, Fade } from "@mui/material";
 import { EventsService } from "../../services/EventsService";
 import RegisterModal from "../RegisterModal/RegisterModal";
 import plus from "../../static/plus.png";
@@ -31,9 +31,44 @@ const Home = () => {
   const [showEventWaitingListModal, setShowEventWaitingListModal] =
     useState(false);
   const [showAddEventModal, setShowAddEventModal] = useState(false);
+  
+  // State for alternating loading text
+  const [currentLoadingText, setCurrentLoadingText] = useState(0);
+  const [showLoadingText, setShowLoadingText] = useState(true);
 
   const theme = useTheme();
   const { t } = useTranslation();
+
+  // Loading text messages
+  const loadingMessages = [
+    t("loading-events"),
+    t("up-to-one-minute"),
+    t("hold-your-breath")
+  ];
+
+  // Effect for alternating loading text with fade
+  useEffect(() => {
+    if (!isEventsLoading) return;
+
+    const interval = setInterval(() => {
+      setShowLoadingText(false);
+      
+      setTimeout(() => {
+        setCurrentLoadingText((prev) => (prev + 1) % loadingMessages.length);
+        setShowLoadingText(true);
+      }, 500); // Half second fade out duration
+    }, 3000); // Change text every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [isEventsLoading, loadingMessages.length]);
+
+  // Reset loading text state when loading starts/stops
+  useEffect(() => {
+    if (isEventsLoading) {
+      setCurrentLoadingText(0);
+      setShowLoadingText(true);
+    }
+  }, [isEventsLoading]);
 
   const getAllEvents = useCallback(async () => {
     const events = await eventsService.getEvents();
@@ -161,7 +196,21 @@ const Home = () => {
               }}
             >
               <CircularProgress />
-              <Typography variant="h6">{t("loading-events")}</Typography>
+              <Box
+                sx={{
+                  marginTop: 2,
+                  display: "flex",
+                  justifyContent: "center",
+                  textAlign: "center",
+                  width: "100%",
+                }}
+              >
+                <Fade in={showLoadingText} timeout={500}>
+                  <Typography variant="h6" align="center">
+                    {loadingMessages[currentLoadingText]}
+                  </Typography>
+                </Fade>
+              </Box>
             </Box>
           ) : eventsList.length === 0 ? (
             <Box sx={{ padding: 5 }}>

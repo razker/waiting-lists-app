@@ -64,6 +64,14 @@
     "date-field": "Date",
     "error": "There was a problem with event creation, please make sure the event isn't exsit already and try again."
   },
+  "datepicker": {
+    "cancel": "Cancel",
+    "ok": "OK",
+    "clear": "Clear",
+    "today": "Today"
+  },
   "no-events-to-show": "There are no events to show",
-  "loading-events": "Loading Events"
+  "loading-events": "Loading Events",
+  "up-to-one-minute": "Loading could take up to a minute",
+  "hold-your-breath": "Hold your breath"
 }
