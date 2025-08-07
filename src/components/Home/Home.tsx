@@ -187,7 +187,7 @@ const Home = () => {
           }}
         >
           {isEventsLoading ? (
-                        <Box
+            <Box
               sx={{
                 marginTop: 2,
                 display: "flex",
